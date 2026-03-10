@@ -10,7 +10,7 @@
     "preinstall": "cd extras/angular && bun install",
     "postinstall": "bun run postinstall:ammonia-wasm && bun run postinstall:angular && bun run --bun postinstall:nuxt",
     "postinstall:nuxt": "nuxt prepare",
-    "postinstall:ammonia-wasm": "cd extras/ammonia-wasm && make",
+    "postinstall:ammonia-wasm": "if [ -d extras/ammonia-wasm/pkg ]; then echo '[Skip] Using existing pre-built WASM files'; elif command -v cargo >/dev/null 2>&1; then cd extras/ammonia-wasm && make; else echo '[Error] cargo not found and no pre-built WASM files present. Please install Rust and cargo to build extras/ammonia-wasm.' >&2; exit 1; fi",
     "postinstall:angular": "cd extras/angular && bun run build && rm -rf ../../public/angular && cp -r dist/browser/ ../../public/angular",
     "gentypes": "supabase gen types typescript --linked > app/utils/supabase.types.ts"
   },
