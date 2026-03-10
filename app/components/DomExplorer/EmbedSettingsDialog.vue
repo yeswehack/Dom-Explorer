@@ -158,6 +158,12 @@ const url = computed(() => {
 const code = computed(() => {
   const iframe = document.createElement("iframe");
   iframe.sandbox.add("allow-scripts", "allow-modals", "allow-popups");
+  const hasCustomPipe = _state.value.pipelines.some((pipeline) =>
+    pipeline.pipes.some((pipe) => pipe.name === "Custom"),
+  );
+  if (hasCustomPipe) {
+    iframe.sandbox.add("allow-same-origin");
+  }
   iframe.src = url.value;
   return iframe.outerHTML;
 });
