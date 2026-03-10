@@ -43,9 +43,15 @@ To get started with Dom-Explorer:
 
 2. Run the development server:
    ```bash
-   cd web
    bun run --bun dev
    ```
+
+### Optional: Building WASM modules
+
+The Ammonia WASM module comes pre-built. To recompile it:
+
+1. Install Rust: https://rustup.rs
+2. Run: `bun run build:wasm`
 
 ## Contributing
 
